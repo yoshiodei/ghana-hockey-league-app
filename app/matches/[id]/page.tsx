@@ -6,9 +6,12 @@ import Footer from "@/components/footer"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { getMatchById, getTeamById, getTeamPlayers } from "@/lib/data"
 import Link from "next/link"
+import { useParams } from "next/navigation"
 
-export default function MatchDetailPage({ params }: { params: { id: string } }) {
-  const match = getMatchById(Number.parseInt(params.id))
+export default function MatchDetailPage() {
+  const { id }: {id: string} = useParams()
+  const match = getMatchById(Number.parseInt(id))
+ 
   console.log("match is", match);
   
   const [activeTab, setActiveTab] = useState("overview")

@@ -5,9 +5,11 @@ import Footer from "@/components/footer"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { getPlayerById } from "@/lib/data"
 import { useState } from "react"
+import { useParams } from "next/navigation"
 
-export default function PlayerDetailPage({ params }: { params: { id: string } }) {
-  const player = getPlayerById(Number.parseInt(params.id))
+export default function PlayerDetailPage() {
+  const { id }: {id: string} = useParams();
+  const player = getPlayerById(Number.parseInt(id))
   const [activeTab, setActiveTab] = useState("stats")
 
   if (!player) {
