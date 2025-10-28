@@ -9,6 +9,8 @@ import Link from "next/link"
 
 export default function MatchDetailPage({ params }: { params: { id: string } }) {
   const match = getMatchById(Number.parseInt(params.id))
+  console.log("match is", match);
+  
   const [activeTab, setActiveTab] = useState("overview")
 
   if (!match) {
